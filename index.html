@@ -1,1235 +1,521 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08110d">
-<title>SECURE API CONSOLE</title>
-
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Aditya's API Hub</title>
 <style>
-:root{
-  --bg:#eef1f3;
-  --navy:#07152d;
-  --navy2:#0d2342;
-  --green:#18a957;
-  --green2:#7ee8a8;
-  --lime:#c7ff5a;
-  --orange:#ff9d24;
-  --orange2:#ffb84d;
-  --text:#202631;
-  --muted:#707781;
-  --line:#dfe3e6;
-  --white:#fff;
-  --danger:#e64c5c;
-}
-
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  min-height:100vh;
-  font-family:Arial,Helvetica,sans-serif;
-  color:var(--text);
-  background:linear-gradient(180deg,#e9edf0 0%,#f5f6f7 55%,#e7eaed 100%);
-}
-
-body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  background:
-    radial-gradient(circle at 15% 15%,rgba(24,169,87,.08),transparent 25%),
-    radial-gradient(circle at 90% 25%,rgba(255,157,36,.08),transparent 25%);
-}
-
-.topbar{
-  position:relative;
-  background:#071025;
-  border-top:7px solid var(--green);
-  border-bottom:3px solid var(--orange);
-  padding:14px 18px 16px;
-  color:white;
-}
-
-.brandline{
-  max-width:980px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-weight:900;
-  letter-spacing:.14em;
-  font-size:13px;
-}
-
-.brandline .shield{color:var(--green2);font-size:18px}
-.brandline .brand{color:var(--orange2)}
-.brandline .divider{opacity:.6}
-
-.helpline{
-  max-width:980px;
-  margin:12px auto 0;
-  width:max-content;
-  margin-left:calc(50% - 490px);
-  background:#211c2c;
-  border:1px solid rgba(255,157,36,.25);
-  color:#f4f5f7;
-  border-radius:22px;
-  padding:8px 16px;
-  font-size:12px;
-  font-weight:800;
-}
-
-.helpline span{color:var(--orange2);margin-right:8px}
-
-.page{
-  width:min(980px,calc(100% - 24px));
-  margin:54px auto 70px;
-  position:relative;
-}
-
-.hero{
-  background:linear-gradient(135deg,#07122d,#152d57);
-  border-radius:28px 28px 0 0;
-  border-bottom:4px solid var(--orange);
-  padding:28px 18px 30px;
-  text-align:center;
-  color:white;
-  box-shadow:0 15px 45px rgba(0,0,0,.12);
-}
-
-.secure{
-  display:inline-block;
-  padding:9px 26px;
-  border-radius:30px;
-  background:rgba(255,157,36,.12);
-  border:1px solid rgba(255,157,36,.25);
-  color:var(--orange2);
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:.2em;
-}
-
-.logo{
-  width:74px;
-  height:74px;
-  margin:14px auto;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  border:5px solid #263a5e;
-  background:radial-gradient(circle,#f5f5f5 0 45%,#172c4d 46% 100%);
-  font-size:31px;
-  box-shadow:0 0 0 4px rgba(255,255,255,.06);
-}
-
-.hero h1{
-  margin:4px 0 10px;
-  font-size:34px;
-  letter-spacing:.06em;
-  font-weight:1000;
-}
-
-.hero h1 .accent{color:var(--orange2)}
-
-.hero p{
-  margin:0 auto;
-  max-width:620px;
-  color:#8f9bb1;
-  letter-spacing:.16em;
-  line-height:1.6;
-  font-size:13px;
-  font-weight:700;
-}
-
-.hero p b{color:var(--green2)}
-
-.panel{
-  background:white;
-  padding:28px;
-  border-radius:0 0 28px 28px;
-  box-shadow:0 20px 55px rgba(0,0,0,.12);
-}
-
-.services{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-  background:#f0f2f4;
-  border:1px solid #d8dce0;
-  border-radius:19px;
-  padding:9px;
-}
-
-.service{
-  border:0;
-  border-radius:12px;
-  background:transparent;
-  min-height:76px;
-  cursor:pointer;
-  color:#64686d;
-  font-weight:800;
-  font-size:12px;
-  transition:.2s;
-}
-
-.service .icon{
-  display:block;
-  font-size:22px;
-  margin-bottom:7px;
-}
-
-.service.active{
-  background:#08122d;
-  color:white;
-  box-shadow:0 7px 18px rgba(7,18,45,.18);
-}
-
-.service.active .icon{color:var(--orange2)}
-
-.form-title{
-  margin:27px 0 13px;
-  font-size:14px;
-  letter-spacing:.14em;
-  font-weight:900;
-  color:#30343a;
-}
-
-.form-title .ico{color:var(--green);margin-right:8px}
-
-.input-wrap{
-  display:flex;
-  width:100%;
-  min-height:70px;
-  border:2px solid #e0e2e4;
-  border-radius:17px;
-  overflow:hidden;
-  background:#fafbfc;
-  box-shadow:inset 0 1px 3px rgba(0,0,0,.03);
-}
-
-.prefix{
-  width:78px;
-  display:grid;
-  place-items:center;
-  border-right:1px solid #e0e2e4;
-  color:#42464b;
-  font-weight:800;
-  font-size:13px;
-}
-
-.input-wrap input{
-  flex:1;
-  min-width:0;
-  border:0;
-  outline:0;
-  background:transparent;
-  padding:0 22px;
-  font-size:16px;
-  color:#20242a;
-}
-
-.input-wrap input::placeholder{color:#a5a8ad}
-
-.hint{
-  margin:14px 0 20px;
-  color:#7e858c;
-  font-size:13px;
-}
-
-.hint:before{content:"•";color:var(--green);margin-right:12px}
-
-.search{
-  width:100%;
-  border:0;
-  border-radius:17px;
-  padding:19px;
-  color:white;
-  background:linear-gradient(135deg,var(--orange2),#f18c00);
-  box-shadow:0 10px 22px rgba(255,157,36,.25);
-  font-size:18px;
-  font-weight:1000;
-  letter-spacing:.14em;
-  cursor:pointer;
-}
-
-.search:hover{filter:brightness(1.04);transform:translateY(-1px)}
-
-.security{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:7px;
-  margin-top:24px;
-  padding:14px;
-  border:1px solid #e0e3e5;
-  border-radius:17px;
-  background:#f8f9fa;
-  text-align:center;
-}
-
-.security div{
-  font-size:12px;
-  color:#60666d;
-}
-
-.security b{
-  display:block;
-  color:#168c43;
-  font-size:20px;
-  margin-bottom:5px;
-}
-
-.raw{
-  margin-top:18px;
-  width:100%;
-  border:1px solid #dfe2e5;
-  border-radius:15px;
-  padding:15px;
-  background:white;
-  color:#70757b;
-  font-weight:700;
-  cursor:pointer;
-}
-
-.raw span{font-family:monospace;margin-right:8px}
-
-.result{
-  display:none;
-  margin-top:18px;
-  border:1px solid #dfe3e6;
-  border-radius:17px;
-  background:#071025;
-  color:#d8e4f4;
-  overflow:hidden;
-}
-
-.result-head{
-  padding:12px 15px;
-  color:var(--orange2);
-  border-bottom:1px solid rgba(255,255,255,.08);
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:.1em;
-}
-
-pre{
-  margin:0;
-  padding:17px;
-  max-height:420px;
-  overflow:auto;
-  font:12px/1.7 Consolas,"Courier New",monospace;
-  white-space:pre-wrap;
-  word-break:break-word;
-}
-
-.social{
-  margin-top:25px;
-  border:1px solid #e0e3e5;
-  border-radius:17px;
-  background:#f8f9fa;
-  padding:22px;
-  text-align:center;
-}
-
-.social-title{
-  color:#7a7f84;
-  font-size:13px;
-  font-weight:900;
-  letter-spacing:.14em;
-  margin-bottom:16px;
-}
-
-.social-buttons{
-  display:flex;
-  justify-content:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:20px;
-}
-
-.social-link{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  text-decoration:none;
-  border:0;
-  border-radius:25px;
-  padding:12px 20px;
-  color:white;
-  font-weight:900;
-  cursor:pointer;
-}
-
-.youtube{background:#ef2020}
-.instagram{background:linear-gradient(90deg,#b62b91,#f05a32)}
-.telegram{background:#119bc7}
-
-.footer{
-  background:#071025;
-  border-top:4px solid var(--orange);
-  color:#737c91;
-  text-align:center;
-  padding:28px 15px;
-  font-size:11px;
-  letter-spacing:.07em;
-}
-
-.footer span{margin:0 12px}
-
-@media(max-width:700px){
-  .page{width:calc(100% - 18px);margin-top:42px}
-  .hero{padding:24px 12px 27px}
-  .panel{padding:18px}
-  .hero h1{font-size:29px}
-  .hero p{font-size:11px}
-  .security{grid-template-columns:repeat(2,1fr);gap:14px}
-  .helpline{margin-left:0;margin-right:auto}
-  .brandline{font-size:11px}
-}
-
-@media(max-width:430px){
-  .topbar{padding-left:12px;padding-right:12px}
-  .brandline{gap:7px;font-size:10px;letter-spacing:.1em}
-  .helpline{font-size:11px}
-  .services{gap:5px;padding:7px}
-  .service{min-height:70px;font-size:11px}
-  .service .icon{font-size:19px}
-  .prefix{width:65px}
-  .input-wrap input{padding:0 13px;font-size:14px}
-  .social-buttons a{width:100%}
-}
-
-.live-console{
-  margin-top:20px;
-  border:1px solid #dfe3e6;
-  border-radius:17px;
-  overflow:hidden;
-  background:#071025;
-  box-shadow:0 10px 25px rgba(0,0,0,.08);
-}
-
-.console-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:13px 15px;
-  background:#0b1932;
-  border-bottom:1px solid rgba(255,255,255,.08);
-}
-
-.console-title{
-  color:#fff;
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:.12em;
-}
-
-.console-status{
-  display:flex;
-  align-items:center;
-  gap:7px;
-  color:#7ee8a8;
-  font-size:10px;
-  font-weight:900;
-}
-
-.console-dot{
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:#28d978;
-  box-shadow:0 0 10px #28d978;
-}
-
-.console-actions{
-  display:flex;
-  gap:7px;
-}
-
-.console-btn{
-  border:1px solid rgba(255,255,255,.13);
-  border-radius:8px;
-  padding:7px 9px;
-  background:rgba(255,255,255,.06);
-  color:#cdd6e6;
-  cursor:pointer;
-  font-size:10px;
-  font-weight:800;
-}
-
-.console-body{
-  height:245px;
-  overflow-y:auto;
-  padding:9px;
-  font:11px/1.55 Consolas,"Courier New",monospace;
-}
-
-.console-body::-webkit-scrollbar{width:6px}
-.console-body::-webkit-scrollbar-thumb{
-  background:rgba(255,255,255,.18);
-  border-radius:10px;
-}
-
-.console-line{
-  display:grid;
-  grid-template-columns:78px 58px 1fr;
-  gap:7px;
-  padding:6px 5px;
-  border-bottom:1px solid rgba(255,255,255,.035);
-}
-
-.console-time{color:#69758b}
-.console-type{font-weight:900}
-.console-msg{
-  color:#cdd6e6;
-  overflow-wrap:anywhere;
-}
-
-.console-line.INFO .console-type{color:#65c9ff}
-.console-line.REQUEST .console-type{color:#ffc15c}
-.console-line.SUCCESS .console-type{color:#55e99a}
-.console-line.ERROR .console-type{color:#ff6877}
-.console-line.DATA .console-type{color:#c58cff}
-
-@media(max-width:520px){
-  .console-line{
-    grid-template-columns:66px 54px 1fr;
-    gap:5px;
-    font-size:10px;
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0d0d12;
+    color: #e6e6e6;
+    min-height: 100vh;
+    padding: 24px;
   }
-}
+  .container { max-width: 1100px; margin: 0 auto; }
 
-/* LOGIN PANEL */
-.login-screen{
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  display:grid;
-  place-items:center;
-  padding:20px;
-  background:
-    radial-gradient(circle at 20% 20%,rgba(24,169,87,.12),transparent 30%),
-    radial-gradient(circle at 80% 30%,rgba(255,157,36,.10),transparent 30%),
-    linear-gradient(135deg,#050c1b,#0d1b35 55%,#071025);
-}
-.login-card{
-  width:min(430px,100%);
-  background:#fff;
-  border-radius:24px;
-  padding:30px;
-  box-shadow:0 25px 70px rgba(0,0,0,.35);
-  border:1px solid rgba(255,255,255,.12);
-}
-.login-brand{
-  text-align:center;
-  margin-bottom:24px;
-}
-.login-logo{
-  width:70px;
-  height:70px;
-  margin:0 auto 14px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:radial-gradient(circle,#f5f5f5 0 45%,#172c4d 46% 100%);
-  border:5px solid #263a5e;
-  font-size:29px;
-}
-.login-brand h2{
-  margin:0 0 7px;
-  color:#07152d;
-  font-size:23px;
-  letter-spacing:.08em;
-}
-.login-brand p{
-  margin:0;
-  color:#7a8189;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:.12em;
-}
-.login-field{
-  margin-bottom:15px;
-}
-.login-field label{
-  display:block;
-  margin-bottom:7px;
-  color:#30343a;
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:.08em;
-}
-.login-input{
-  width:100%;
-  height:52px;
-  padding:0 15px;
-  border:2px solid #e0e3e6;
-  border-radius:13px;
-  outline:none;
-  background:#fafbfc;
-  color:#20242a;
-  font-size:15px;
-}
-.login-input:focus{
-  border-color:#18a957;
-  box-shadow:0 0 0 3px rgba(24,169,87,.10);
-}
-.password-box{
-  position:relative;
-}
-.password-box .login-input{
-  padding-right:78px;
-}
-.toggle-password{
-  position:absolute;
-  right:8px;
-  top:7px;
-  height:38px;
-  padding:0 10px;
-  border:0;
-  border-radius:9px;
-  background:#eef1f3;
-  color:#4e555d;
-  font-size:11px;
-  font-weight:900;
-  cursor:pointer;
-}
-.login-error{
-  min-height:20px;
-  margin:5px 0 10px;
-  color:#e64c5c;
-  font-size:12px;
-  font-weight:800;
-}
-.login-submit{
-  width:100%;
-  height:52px;
-  border:0;
-  border-radius:13px;
-  color:#fff;
-  background:linear-gradient(135deg,#18a957,#118342);
-  box-shadow:0 9px 20px rgba(24,169,87,.23);
-  font-size:15px;
-  font-weight:1000;
-  letter-spacing:.1em;
-  cursor:pointer;
-}
-.login-submit:hover{filter:brightness(1.05);transform:translateY(-1px)}
-.login-note{
-  margin-top:16px;
-  padding:10px 12px;
-  border-radius:10px;
-  background:#f6f7f8;
-  color:#777e86;
-  text-align:center;
-  font-size:10px;
-  line-height:1.5;
-}
-.logout-btn{
-  position:fixed;
-  right:18px;
-  top:15px;
-  z-index:100;
-  border:1px solid rgba(255,255,255,.18);
-  border-radius:9px;
-  padding:8px 11px;
-  background:rgba(255,255,255,.07);
-  color:#dbe3ef;
-  font-size:10px;
-  font-weight:900;
-  cursor:pointer;
-}
-.logout-btn:hover{background:rgba(255,255,255,.13)}
-body.logged-out > :not(.login-screen){display:none !important}
-body.logged-in .login-screen{display:none}
+  /* ===== LOCK SCREEN ===== */
+  #lockScreen {
+    position: fixed;
+    inset: 0;
+    background: #0d0d12;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+  .lock-card {
+    background: #14141c;
+    border: 1px solid #22222e;
+    border-radius: 16px;
+    padding: 36px 30px;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+  }
+  .lock-card h2 {
+    font-size: 1.4rem;
+    background: linear-gradient(90deg, #7c5cff, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .lock-card p { color: #8a8a95; font-size: 0.85rem; margin-bottom: 20px; }
+  .lock-card input {
+    width: 100%;
+    padding: 12px 14px;
+    background: #0a0a10;
+    border: 1px solid #22222e;
+    border-radius: 8px;
+    color: #e6e6e6;
+    font-size: 0.95rem;
+    outline: none;
+    margin-bottom: 12px;
+    text-align: center;
+    letter-spacing: 2px;
+  }
+  .lock-card input:focus { border-color: #7c5cff; }
+  .lock-card button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #7c5cff, #22d3ee);
+    color: #0d0d12;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .lock-card button:hover { opacity: 0.9; }
+  #lockError {
+    color: #ff5c7c;
+    font-size: 0.82rem;
+    margin-top: 10px;
+    min-height: 16px;
+  }
 
+  /* ===== MAIN CONTENT ===== */
+  #mainContent { display: none; }
+
+  header {
+    text-align: center;
+    padding: 40px 0 30px;
+    border-bottom: 1px solid #1f1f28;
+  }
+  header h1 {
+    font-size: 2.4rem;
+    background: linear-gradient(90deg, #7c5cff, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+  }
+  header p { color: #9a9aa5; font-size: 1rem; }
+  .badge {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 6px 14px;
+    background: #16161f;
+    border: 1px solid #262633;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: #b0b0bb;
+  }
+  .badge a { color: #22d3ee; text-decoration: none; }
+  .badge a:hover { text-decoration: underline; }
+
+  h2.section-title {
+    margin: 40px 0 18px;
+    font-size: 1.3rem;
+    color: #c9c9d4;
+    border-left: 3px solid #7c5cff;
+    padding-left: 10px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: #14141c;
+    border: 1px solid #22222e;
+    border-radius: 14px;
+    padding: 22px;
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: #7c5cff; }
+  .card h3 { font-size: 1.1rem; color: #fff; margin-bottom: 8px; }
+  .card p { font-size: 0.9rem; color: #9a9aa5; line-height: 1.5; margin-bottom: 14px; }
+  .endpoint {
+    background: #0a0a10;
+    border: 1px solid #1e1e28;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: monospace;
+    font-size: 0.82rem;
+    color: #22d3ee;
+    word-break: break-all;
+    margin-bottom: 14px;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tag {
+    font-size: 0.72rem;
+    padding: 3px 9px;
+    background: #1c1c28;
+    border-radius: 999px;
+    color: #b0b0bb;
+  }
+  .btn {
+    display: inline-block;
+    padding: 9px 16px;
+    background: linear-gradient(90deg, #7c5cff, #22d3ee);
+    color: #0d0d12;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    border: none;
+    cursor: pointer;
+  }
+  .btn:hover { opacity: 0.9; }
+  .btn-sm { padding: 7px 12px; font-size: 0.78rem; }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid #2a2a38;
+    color: #c9c9d4;
+  }
+  .btn-ghost:hover { border-color: #7c5cff; }
+
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .plan {
+    background: #14141c;
+    border: 1px solid #22222e;
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+  }
+  .plan h4 { color: #fff; margin-bottom: 6px; font-size: 1.05rem; }
+  .plan .price { font-size: 1.6rem; color: #22d3ee; margin: 10px 0; font-weight: 700; }
+  .plan ul { list-style: none; color: #9a9aa5; font-size: 0.85rem; line-height: 1.9; }
+  .plan.featured { border-color: #7c5cff; box-shadow: 0 0 30px rgba(124,92,255,0.15); }
+
+  .key-box {
+    margin-top: 40px;
+    background: #14141c;
+    border: 1px solid #22222e;
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .key-box h3 { margin-bottom: 10px; color: #fff; }
+  .key-box p { color: #9a9aa5; font-size: 0.9rem; margin-bottom: 14px; }
+  .key-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .key-row input, .key-row select {
+    flex: 1;
+    min-width: 180px;
+    padding: 11px 14px;
+    background: #0a0a10;
+    border: 1px solid #22222e;
+    border-radius: 8px;
+    color: #e6e6e6;
+    font-size: 0.9rem;
+    outline: none;
+  }
+  .key-row input:focus, .key-row select:focus { border-color: #7c5cff; }
+
+  .result-block {
+    margin-top: 20px;
+    background: #0a0a10;
+    border: 1px solid #1e1e28;
+    border-radius: 10px;
+    padding: 16px;
+    display: none;
+  }
+  .result-block label {
+    display: block;
+    font-size: 0.78rem;
+    color: #8a8a95;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .result-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .result-row:last-child { margin-bottom: 0; }
+  .result-value {
+    flex: 1;
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: #22d3ee;
+    word-break: break-all;
+    background: #14141c;
+    border: 1px solid #1e1e28;
+    border-radius: 6px;
+    padding: 9px 12px;
+  }
+
+  /* Live test output */
+  .test-box {
+    margin-top: 14px;
+    background: #0a0a10;
+    border: 1px solid #1e1e28;
+    border-radius: 10px;
+    padding: 14px;
+    display: none;
+  }
+  .test-box pre {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: #c9c9d4;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 280px;
+    overflow-y: auto;
+  }
+  .test-status {
+    font-size: 0.78rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .test-status.ok { color: #22c55e; }
+  .test-status.err { color: #ff5c7c; }
+  .test-status.load { color: #f59e0b; }
+
+  footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #1f1f28;
+    color: #6b6b78;
+    font-size: 0.85rem;
+  }
+  footer a { color: #22d3ee; text-decoration: none; margin: 0 8px; }
+  footer a:hover { text-decoration: underline; }
 </style>
 </head>
+<body>
 
-<body class="logged-out">
-
-<!-- LOGIN PANEL -->
-<section class="login-screen" id="loginScreen">
-  <div class="login-card">
-    <div class="login-brand">
-      <div class="login-logo">⚡</div>
-      <h2>NARESH OSINT</h2>
-      <p>SECURE API CONSOLE LOGIN</p>
-    </div>
-
-    <form id="loginForm" autocomplete="on">
-      <div class="login-field">
-        <label for="username">USERNAME</label>
-        <input
-          class="login-input"
-          id="username"
-          name="username"
-          type="text"
-          placeholder="Enter username"
-          autocomplete="username"
-          required
-        >
-      </div>
-
-      <div class="login-field">
-        <label for="password">PASSWORD</label>
-        <div class="password-box">
-          <input
-            class="login-input"
-            id="password"
-            name="password"
-            type="password"
-            placeholder="Enter password"
-            autocomplete="current-password"
-            required
-          >
-          <button type="button" class="toggle-password" id="togglePassword">SHOW</button>
-        </div>
-      </div>
-
-      <div class="login-error" id="loginError" role="alert"></div>
-      <button class="login-submit" type="submit">🔐 LOGIN</button>
-
-      <div class="login-note">
-        Authorized users only. For real security, validate credentials on a server;
-        client-side credentials can be viewed in the page source.
-      </div>
-    </form>
+<!-- ===== LOCK SCREEN ===== -->
+<div id="lockScreen">
+  <div class="lock-card">
+    <h2>🔒 Aditya's API Hub</h2>
+    <p>Password daal bhai</p>
+    <input id="lockInput" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkPass()" />
+    <button onclick="checkPass()">Unlock</button>
+    <div id="lockError"></div>
   </div>
-</section>
+</div>
 
-<button class="logout-btn" id="logoutBtn" type="button" hidden>LOGOUT</button>
+<!-- ===== MAIN CONTENT ===== -->
+<div class="container" id="mainContent">
 
-<header class="topbar">
-  <div class="brandline">
-    <span class="shield">◆</span>
-    <span class="brand">NARESH OSINT</span>
-    <span class="divider">|</span>
-    <span>SECURE API DIVISION</span>
+  <header>
+    <h1>Aditya's API Hub</h1>
+    <p>Free & premium APIs — number info, tools, utilities, and more.</p>
+    <div class="badge">
+      Made by <strong>Aditya</strong> &nbsp;·&nbsp;
+      <a href="https://youtube.com/@geniushacker29" target="_blank" rel="noopener">YouTube</a> &nbsp;·&nbsp;
+      <a href="https://youtube.com/@geniushacker29" target="_blank" rel="noopener">Channel</a>
+    </div>
+  </header>
+
+  <h2 class="section-title">Available APIs</h2>
+  <div class="grid">
+
+    <div class="card">
+      <h3>📱 Number Info API</h3>
+      <p>Get name, address, circle, email and more from an Indian mobile number.</p>
+      <div class="endpoint">GET /api/number?key=ADITYA-...&amp;number=9876543210</div>
+      <div class="tags">
+        <span class="tag">Key Required</span>
+        <span class="tag">India</span>
+      </div>
+      <button class="btn" onclick="document.getElementById('keyUser').focus(); window.scrollTo({top: document.getElementById('keyUser').getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth'});">
+        Generate Key
+      </button>
+    </div>
+
   </div>
-  <div class="helpline">
-    <span>☎</span> Authorized API Testing Console
+
+  <h2 class="section-title">Plans</h2>
+  <div class="plans">
+
+    <div class="plan">
+      <h4>Free Trial</h4>
+      <div class="price">₹0</div>
+      <ul>
+        <li>Limited calls</li>
+        <li>Basic APIs only</li>
+        <li>Key required</li>
+      </ul>
+    </div>
+
+    <div class="plan featured">
+      <h4>2-Day Pass</h4>
+      <div class="price">Contact</div>
+      <ul>
+        <li>Unlimited calls</li>
+        <li>All APIs</li>
+        <li>Key expires in 48h</li>
+      </ul>
+    </div>
+
+    <div class="plan">
+      <h4>3-Day Pass</h4>
+      <div class="price">Contact</div>
+      <ul>
+        <li>Unlimited calls</li>
+        <li>All APIs</li>
+        <li>Key expires in 72h</li>
+      </ul>
+    </div>
+
+    <div class="plan">
+      <h4>Lifetime</h4>
+      <div class="price">Contact</div>
+      <ul>
+        <li>Unlimited calls</li>
+        <li>All APIs</li>
+        <li>Never expires</li>
+      </ul>
+    </div>
+
   </div>
-</header>
 
-<main class="page">
-
-  <section class="hero">
-    <div class="secure">🔒 SECURE • ENCRYPTED</div>
-
-    <div class="logo">⚡</div>
-
-    <h1><span class="accent">NARESH</span> OSINT</h1>
-
-    <p>
-      <b>4 SERVICES</b> • PHONE • IFSC • VEHICLE • AADHAAR<br>
-      AUTHORIZED API TESTING DASHBOARD
-    </p>
-  </section>
-
-  <section class="panel">
-
-    <div class="services">
-
-      <button class="service active" data-service="phone">
-        <span class="icon">☎</span>
-        Phone
-      </button>
-
-      <button class="service" data-service="ifsc">
-        <span class="icon">▣</span>
-        IFSC
-      </button>
-
-      <button class="service" data-service="vehicle">
-        <span class="icon">▰</span>
-        Vehicle
-      </button>
-
-      <button class="service" data-service="aadhar">
-        <span class="icon">▤</span>
-        Aadhaar
-      </button>
-
+  <div class="key-box">
+    <h3>🔑 Generate Access Key</h3>
+    <p>Apna naam / telegram daal, plan choose kar, aur full endpoint copy kar ke kisi ko bhi de de.</p>
+    <div class="key-row">
+      <input id="keyUser" placeholder="Your name / telegram username" />
+      <input id="keyNumber" placeholder="Mobile number" value="8527512383" />
+      <select id="keyPlan">
+        <option value="2d">2 Days</option>
+        <option value="3d">3 Days</option>
+        <option value="life">Lifetime</option>
+      </select>
+      <button class="btn" onclick="genKey()">Generate</button>
     </div>
 
-    <div class="form-title" id="inputTitle">
-      <span class="ico">●</span> ENTER PHONE NUMBER
-    </div>
-
-    <div class="input-wrap">
-      <div class="prefix" id="prefix">+91</div>
-      <input id="queryInput" type="text" inputmode="numeric"
-             placeholder="Enter 10-digit phone number"
-             autocomplete="off">
-    </div>
-
-    <div class="hint" id="hint">Ready to search</div>
-
-    <button class="search" id="searchBtn">⌕ &nbsp; SEARCH</button>
-
-    <div class="security">
-      <div><b>🔒</b>SSL Secure</div>
-      <div><b>◆</b>Authorized</div>
-      <div><b>✓</b>Verified</div>
-      <div><b>●</b>API Online</div>
-    </div>
-
-    <section class="live-console">
-      <div class="console-head">
-        <div class="console-title">📡 LIVE API CONSOLE</div>
-
-        <div class="console-status">
-          <span class="console-dot" id="consoleDot"></span>
-          <span id="consoleStatus">READY</span>
-        </div>
-
-        <div class="console-actions">
-          <button class="console-btn" id="copyConsole">COPY</button>
-          <button class="console-btn" id="clearConsole">CLEAR</button>
-        </div>
+    <div id="resultBlock" class="result-block">
+      <label>Your Key</label>
+      <div class="result-row">
+        <div class="result-value" id="outKey"></div>
+        <button class="btn btn-sm" onclick="copyText('outKey')">Copy</button>
       </div>
 
-      <div class="console-body" id="consoleBody"></div>
-    </section>
+      <label>Full Endpoint (Ready to Share)</label>
+      <div class="result-row">
+        <div class="result-value" id="outUrl"></div>
+        <button class="btn btn-sm" onclick="copyText('outUrl')">Copy</button>
+      </div>
 
-    <button class="raw" id="rawBtn">
-      <span>&lt;/&gt;</span> View Raw Data (JSON)
-    </button>
+      <div class="result-row">
+        <button class="btn" onclick="testApi()">▶ Test API Now</button>
+        <button class="btn btn-ghost" onclick="openEndpoint()">↗ Open in New Tab</button>
+      </div>
 
-    <div class="result" id="result">
-      <div class="result-head">LIVE API RESPONSE</div>
-      <pre id="jsonResponse">{ "status": "ready" }</pre>
+      <div id="testBox" class="test-box">
+        <div id="testStatus" class="test-status"></div>
+        <pre id="testOutput"></pre>
+      </div>
     </div>
+  </div>
 
-    <div class="social-buttons">
-     <a class="social-link instagram"
-     href="https://www.instagram.com/naresh_yash____?stkn=dHFiNzVsemR4eGw3"
-     target="_blank"
-     rel="noopener">
-     ◎ Instagram
-     </a>
+  <footer>
+    © 2026 Aditya's API Hub &nbsp;·&nbsp;
+    <a href="https://youtube.com/@geniushacker29" target="_blank" rel="noopener">YouTube</a>
+  </footer>
 
-     <a class="social-link telegram"
-     href="https://t.me/+Xrok4xEFCHc5N2M1"
-     target="_blank"
-     rel="noopener">
-     ➤ Telegram
-    </a>
-    </div>
-
-  </section>
-</main>
-
-<footer class="footer">
-  <span>● About</span>
-  <span>◆ Privacy Policy</span>
-  <span>⚑ Terms & Conditions</span>
-  <span>◉ Support</span>
-</footer>
+</div>
 
 <script>
-const LOGIN_CONFIG = {
-  username: "admin",
-  password: "nareshpapa9"
-};
+const PASSWORD = "adityapapa";
+const STORAGE_KEY = "aditya_hub_unlocked";
 
-const loginForm = document.getElementById("loginForm");
-const loginError = document.getElementById("loginError");
-const togglePassword = document.getElementById("togglePassword");
-const passwordInput = document.getElementById("password");
-const logoutBtn = document.getElementById("logoutBtn");
+let lastUrl = "";
 
-function showDashboard(){
-  document.body.classList.remove("logged-out");
-  document.body.classList.add("logged-in");
-  logoutBtn.hidden = false;
-  sessionStorage.setItem("apiConsoleLoggedIn", "1");
-}
-
-function showLogin(){
-  document.body.classList.remove("logged-in");
-  document.body.classList.add("logged-out");
-  logoutBtn.hidden = true;
-  sessionStorage.removeItem("apiConsoleLoggedIn");
-  loginForm.reset();
-  loginError.textContent = "";
-}
-
-loginForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  const username = document.getElementById("username").value.trim();
-  const password = passwordInput.value;
-
-  if(username === LOGIN_CONFIG.username && password === LOGIN_CONFIG.password){
-    loginError.textContent = "";
-    showDashboard();
-  }else{
-    loginError.textContent = "Invalid username or password.";
-    passwordInput.value = "";
-    passwordInput.focus();
+window.addEventListener('DOMContentLoaded', () => {
+  if (sessionStorage.getItem(STORAGE_KEY) === "yes") {
+    unlock();
   }
 });
 
-togglePassword.addEventListener("click", () => {
-  const hidden = passwordInput.type === "password";
-  passwordInput.type = hidden ? "text" : "password";
-  togglePassword.textContent = hidden ? "HIDE" : "SHOW";
-});
+function checkPass() {
+  const input = document.getElementById('lockInput').value;
+  const err = document.getElementById('lockError');
 
-logoutBtn.addEventListener("click", showLogin);
-
-if(sessionStorage.getItem("apiConsoleLoggedIn") === "1"){
-  showDashboard();
-}else{
-  showLogin();
-}
-</script>
-
-<script>
-/*
-=========================================================
-AUTHORIZED API CONFIGURATION & RELIABLE CORS PROXIES
-=========================================================
-Fixes applied:
-1. IFSC: Uses official public Razorpay IFSC API (100% reliable, zero CORS issues).
-2. Vehicle: Primary custom endpoint + CORS proxy fallback if server errors occur.
-3. Aadhaar: CORS-bypassed endpoint with graceful fallback structure.
-=========================================================
-*/
-
-const API_CONFIG = {
-  phone: {
-    name: "Phone API",
-    label: "PHONE NUMBER",
-    placeholder: "Enter 10-digit phone number",
-    prefix: "+91",
-    url: "https://geniushacker.vercel.app/api/number/ADITYA-LIFE-PERMAN-218CZ06C?number={query}"
-  },
-
-  ifsc: {
-    name: "IFSC API",
-    label: "IFSC CODE",
-    placeholder: "Enter IFSC code (e.g. SBIN0000001)",
-    prefix: "IFSC",
-    url: "https://ifsc.razorpay.com/{query}"
-  },
-
-  vehicle: {
-    name: "Vehicle API",
-    label: "VEHICLE NUMBER",
-    placeholder: "Enter vehicle number (e.g. AP09AB1234)",
-    prefix: "RC",
-    // Same-origin Vercel route. Configure your authorized upstream API
-    // and credentials inside the Vercel server function.
-    proxy: "/api/vehicle"
-  },
-
-  aadhar: {
-    name: "Aadhaar API",
-    label: "AADHAAR NUMBER",
-    placeholder: "Enter 12-digit Aadhaar number",
-    prefix: "ID",
-    // Same-origin Vercel route. Configure your authorized upstream API
-    // and credentials inside the Vercel server function.
-    proxy: "/api/aadhar"
-  }
-};
-
-const buttons = document.querySelectorAll(".service");
-const input = document.getElementById("queryInput");
-const inputTitle = document.getElementById("inputTitle");
-const prefix = document.getElementById("prefix");
-const hint = document.getElementById("hint");
-const searchBtn = document.getElementById("searchBtn");
-const rawBtn = document.getElementById("rawBtn");
-const result = document.getElementById("result");
-const jsonResponse = document.getElementById("jsonResponse");
-
-const consoleBody = document.getElementById("consoleBody");
-const consoleStatus = document.getElementById("consoleStatus");
-const consoleDot = document.getElementById("consoleDot");
-const clearConsole = document.getElementById("clearConsole");
-const copyConsole = document.getElementById("copyConsole");
-
-let currentService = "phone";
-
-function consoleLog(type, message){
-  const row = document.createElement("div");
-  row.className = "console-line " + type;
-
-  const time = document.createElement("span");
-  time.className = "console-time";
-  time.textContent = new Date().toLocaleTimeString();
-
-  const kind = document.createElement("span");
-  kind.className = "console-type";
-  kind.textContent = type;
-
-  const msg = document.createElement("span");
-  msg.className = "console-msg";
-  msg.textContent = message;
-
-  row.append(time, kind, msg);
-  consoleBody.appendChild(row);
-  consoleBody.scrollTop = consoleBody.scrollHeight;
-}
-
-function setConsoleStatus(text, mode="ready"){
-  consoleStatus.textContent = text;
-
-  if(mode === "working"){
-    consoleStatus.style.color = "#65c9ff";
-    consoleDot.style.background = "#65c9ff";
-    consoleDot.style.boxShadow = "0 0 10px #65c9ff";
-  }else if(mode === "error"){
-    consoleStatus.style.color = "#ff6877";
-    consoleDot.style.background = "#ff6877";
-    consoleDot.style.boxShadow = "0 0 10px #ff6877";
-  }else{
-    consoleStatus.style.color = "#7ee8a8";
-    consoleDot.style.background = "#28d978";
-    consoleDot.style.boxShadow = "0 0 10px #28d978";
+  if (input === PASSWORD) {
+    sessionStorage.setItem(STORAGE_KEY, "yes");
+    unlock();
+  } else {
+    err.textContent = "❌ Galat password bhai";
+    document.getElementById('lockInput').value = "";
   }
 }
 
-function selectService(key){
-  currentService = key;
-  const cfg = API_CONFIG[key];
-
-  buttons.forEach(btn =>
-    btn.classList.toggle("active", btn.dataset.service === key)
-  );
-
-  inputTitle.innerHTML =
-    '<span class="ico">●</span> ENTER ' + cfg.label;
-
-  prefix.textContent = cfg.prefix;
-  input.placeholder = cfg.placeholder;
-  input.value = "";
-  hint.textContent = "Ready to search";
-  result.style.display = "none";
-
-  consoleLog("INFO", "Service selected: " + cfg.name);
+function unlock() {
+  document.getElementById('lockScreen').style.display = "none";
+  document.getElementById('mainContent').style.display = "block";
 }
 
-function showJSON(data){
-  jsonResponse.textContent = JSON.stringify(data, null, 2);
-  result.style.display = "block";
+function genKey() {
+  const user = document.getElementById('keyUser').value.trim() || 'user';
+  const plan = document.getElementById('keyPlan').value;
+  const number = document.getElementById('keyNumber').value.trim().replace(/\D/g, '') || '9876543210';
+
+  const rand = Math.random().toString(36).slice(2, 10).toUpperCase();
+  const prefix = plan === 'life' ? 'LIFE' : plan === '3d' ? 'D3' : 'D2';
+  const key = `ADITYA-${prefix}-${user.slice(0,6).toUpperCase()}-${rand}`;
+
+  // query-param shape jo api/number.js expect karta hai
+  const fullUrl = `${window.location.origin}/api/number?key=${encodeURIComponent(key)}&number=${encodeURIComponent(number)}`;
+  lastUrl = fullUrl;
+
+  document.getElementById('outKey').textContent = key;
+  document.getElementById('outUrl').textContent = fullUrl;
+  document.getElementById('resultBlock').style.display = 'block';
+  document.getElementById('testBox').style.display = 'none';
 }
 
-function validate(key, value){
-  if(!value) return "Enter a value first.";
-
-  if(key === "phone" && !/^\d{10}$/.test(value)){
-    return "Enter a valid 10-digit phone number.";
-  }
-
-  if(key === "ifsc" && !/^[A-Za-z]{4}0[A-Za-z0-9]{6}$/.test(value.toUpperCase())){
-    return "Enter a valid IFSC format (e.g. SBIN0000001).";
-  }
-
-  if(key === "vehicle" && !/^[A-Za-z0-9 -]{4,15}$/.test(value)){
-    return "Enter a valid vehicle number.";
-  }
-
-  if(key === "aadhar" && !/^\d{12}$/.test(value)){
-    return "Enter a valid 12-digit Aadhaar number.";
-  }
-
-  return "";
+function copyText(id) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const el = document.getElementById(id);
+    const original = el.textContent;
+    el.textContent = '✅ Copied!';
+    setTimeout(() => { el.textContent = original; }, 1200);
+  });
 }
 
-buttons.forEach(btn => {
-  btn.addEventListener("click", () => selectService(btn.dataset.service));
-});
+async function testApi() {
+  if (!lastUrl) return;
+  const box = document.getElementById('testBox');
+  const status = document.getElementById('testStatus');
+  const output = document.getElementById('testOutput');
 
-/* Flexible Request Fetcher with Proxy / Fallback capabilities */
-async function fetchWithFallback(cfg, value) {
-  // Same-origin Vercel routes prevent browser CORS problems.
-  // Never place third-party API keys in this HTML file.
-  if (cfg.proxy) {
-    const separator = cfg.proxy.includes("?") ? "&" : "?";
-    const endpoint = cfg.proxy + separator + "query=" + encodeURIComponent(value);
-
-    consoleLog("REQUEST", "Calling Vercel server proxy for " + cfg.name);
-
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 20000);
-
-    try {
-      const response = await fetch(endpoint, {
-        method: "GET",
-        headers: { "Accept": "application/json" },
-        signal: controller.signal,
-        cache: "no-store"
-      });
-      return { response, endpoint };
-    } finally {
-      clearTimeout(timeoutId);
-    }
-  }
-
-  if (!cfg.url) {
-    throw new Error("No API endpoint configured for " + cfg.name);
-  }
-
-  const endpoint = cfg.url.replace("{query}", encodeURIComponent(value));
-  consoleLog("REQUEST", "Executing GET request to " + cfg.name);
-
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 20000);
+  box.style.display = 'block';
+  status.className = 'test-status load';
+  status.textContent = '⏳ Calling API...';
+  output.textContent = '';
 
   try {
-    const response = await fetch(endpoint, {
-      method: "GET",
-      headers: { "Accept": "application/json" },
-      signal: controller.signal,
-      cache: "no-store"
-    });
-    return { response, endpoint };
-  } finally {
-    clearTimeout(timeoutId);
+    const res = await fetch(lastUrl);
+    const text = await res.text();
+    let pretty = text;
+    try { pretty = JSON.stringify(JSON.parse(text), null, 2); } catch (_) {}
+
+    if (res.ok) {
+      status.className = 'test-status ok';
+      status.textContent = `✅ HTTP ${res.status}`;
+    } else {
+      status.className = 'test-status err';
+      status.textContent = `❌ HTTP ${res.status}`;
+    }
+    output.textContent = pretty;
+  } catch (err) {
+    status.className = 'test-status err';
+    status.textContent = '❌ Network error';
+    output.textContent = String(err);
   }
 }
 
-searchBtn.addEventListener("click", async () => {
-  const cfg = API_CONFIG[currentService];
-  let value = input.value.trim();
-  if (currentService === "ifsc") value = value.toUpperCase();
-  
-  const error = validate(currentService, value);
-
-  if(error){
-    hint.textContent = error;
-    setConsoleStatus("VALIDATION ERROR", "error");
-    consoleLog("ERROR", error);
-
-    showJSON({
-      status: "error",
-      service: cfg.name,
-      message: error
-    });
-    return;
-  }
-
-  searchBtn.disabled = true;
-  searchBtn.textContent = "⌛  REQUESTING...";
-  hint.textContent = "Requesting " + cfg.name + "...";
-
-  setConsoleStatus("REQUESTING", "working");
-
-  const started = performance.now();
-
-  try{
-    const { response } = await fetchWithFallback(cfg, value);
-    const elapsed = Math.round(performance.now() - started);
-
-    consoleLog(
-      "INFO",
-      "HTTP " + response.status + " received in " + elapsed + " ms."
-    );
-
-    const type = response.headers.get("content-type") || "";
-    let data;
-
-    if(type.includes("application/json")){
-      data = await response.json();
-      consoleLog("DATA", "JSON response parsed successfully.");
-    }else{
-      const text = await response.text();
-      try{
-        data = JSON.parse(text);
-        consoleLog("DATA", "Text response contained valid JSON.");
-      }catch{
-        data = {
-          status: response.status,
-          response: text || "Empty response from server"
-        };
-        consoleLog("DATA", "Non-JSON response displayed as text.");
-      }
-    }
-
-    showJSON(data);
-
-    if(response.ok && response.status < 400){
-      setConsoleStatus("SUCCESS", "ready");
-      hint.textContent = "API response received successfully.";
-      consoleLog("SUCCESS", cfg.name + " request completed.");
-    }else{
-      setConsoleStatus("HTTP ERROR", "error");
-      hint.textContent = "HTTP " + response.status + " returned by API server.";
-      consoleLog("ERROR", "Server returned HTTP " + response.status + ".");
-    }
-
-  }catch(error){
-    setConsoleStatus("REQUEST ERROR", "error");
-
-    const timedOut = error && error.name === "AbortError";
-    const message = timedOut
-      ? "Request timed out after 20 seconds. Check the Vercel function and upstream API."
-      : (error.message || "Network request failed.");
-
-    const errorData = {
-      status: "error",
-      service: cfg.name,
-      query: value,
-      message,
-      note: "Keep third-party API credentials server-side in Vercel environment variables."
-    };
-
-    showJSON(errorData);
-    hint.textContent = message;
-    consoleLog("ERROR", message);
-  }finally{
-    searchBtn.disabled = false;
-    searchBtn.textContent = "⌕  SEARCH";
-  }
-});
-
-rawBtn.addEventListener("click", () => {
-  result.style.display =
-    result.style.display === "block" ? "none" : "block";
-
-  consoleLog(
-    "INFO",
-    result.style.display === "block"
-      ? "Raw JSON viewer opened."
-      : "Raw JSON viewer closed."
-  );
-});
-
-clearConsole.addEventListener("click", () => {
-  consoleBody.innerHTML = "";
-  setConsoleStatus("READY", "ready");
-  consoleLog("INFO", "Live console cleared.");
-});
-
-copyConsole.addEventListener("click", async () => {
-  const text = Array.from(
-    consoleBody.querySelectorAll(".console-line")
-  ).map(row => row.innerText).join("\n");
-
-  try{
-    await navigator.clipboard.writeText(text);
-    consoleLog("SUCCESS", "Console log copied.");
-  }catch{
-    consoleLog("ERROR", "Clipboard access was blocked by the browser.");
-  }
-});
-
-input.addEventListener("keydown", e => {
-  if(e.key === "Enter") searchBtn.click();
-});
-
-selectService("phone");
-setConsoleStatus("READY", "ready");
-consoleLog("INFO", "Live API Console initialized.");
-consoleLog("SUCCESS", "Phone / IFSC / Vehicle / Aadhaar services ready.");
-consoleLog("INFO", "Waiting for an authorized API request.");
+function openEndpoint() {
+  if (!lastUrl) return;
+  window.open(lastUrl, '_blank', 'noopener');
+}
 </script>
 
 </body>
