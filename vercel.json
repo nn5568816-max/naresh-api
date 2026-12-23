@@ -1,12 +1,6 @@
 
 {
   "version": 2,
-  "rewrites": [
-    {
-      "source": "/api/number/:key",
-      "destination": "/api/number?key=:key"
-    }
-  ],
   "headers": [
     {
       "source": "/api/:path*",
